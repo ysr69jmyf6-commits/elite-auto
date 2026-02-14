@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<option value="low">Below R3,000,000</option>
+<option value="high">Above R3,000,000</option>
+</select>
+
+<div class="grid" id="carGrid">
+
+<div class="card" data-brand="bmw" data-price="2900000">
+<img src="https://images.unsplash.com/photo-1555215695-3004980ad54c">
+<div style="padding:15px">
+<h3>BMW M4 Competition</h3>
+<p class="price">R 2,900,000</p>
+<a href="bmw.html"><button>Details</button></a>
+</div></div>
+
+<div class="card" data-brand="mercedes" data-price="3500000">
+<img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8">
+<div style="padding:15px">
+<h3>Mercedes-AMG GT</h3>
+<p class="price">R 3,500,000</p>
+<a href="mercedes.html"><button>Details</button></a>
+</div></div>
+
+<div class="card" data-brand="lamborghini" data-price="9500000">
+<img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b">
+<div style="padding:15px">
+<h3>Lamborghini Huracan</h3>
+<p class="price">R 9,500,000</p>
+<a href="lambo.html"><button>Details</button></a>
+</div></div>
+
+<div class="card" data-brand="porsche" data-price="4200000">
+<img src="https://images.unsplash.com/photo-1504215680853-026ed2a45def">
+<div style="padding:15px">
+<h3>Porsche 911 Turbo S</h3>
+<p class="price">R 4,200,000</p>
+<a href="porsche.html"><button>Details</button></a>
+</div></div>
+
+</div>
+</div>
+
+<script>
+const search=document.getElementById('search');
+const filter=document.getElementById('filter');
+const cards=document.querySelectorAll('.card');
+
+function applyFilter(){
+let text=search.value.toLowerCase();
+let price=filter.value;
+
+cards.forEach(card=>{
+let brand=card.dataset.brand;
+let cost=parseInt(card.dataset.price);
+let show=true;
+
+if(!brand.includes(text)) show=false;
+if(price==='low' && cost>=3000000) show=false;
+if(price==='high' && cost<3000000) show=false;
+
+card.style.display=show?'block':'none';
+});
+}
+
+search.addEventListener('keyup',applyFilter);
+filter.addEventListener('change',applyFilter);
+</script>
+
+</body>
+</html>
